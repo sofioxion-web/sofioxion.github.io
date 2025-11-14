@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="recursos/coraweb.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimo Recurso...</title>
+  <style>
+    body {
+      background: url('recursos/fondo.jpg') center/cover no-repeat fixed;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #ff5fa2;
+      font-size: 2.4rem;
+      margin-bottom: 30px;
+      animation: brillo 1.5s infinite alternate;
+    }
+    @keyframes brillo {
+      from { text-shadow: 0 0 8px #ff79c6; }
+      to { text-shadow: 0 0 25px #ff4da6, 0 0 35px #ff99cc; }
+    }
+
+    /* Mejor diseño de botones */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .yes-button,
+    .no-button {
+      padding: 18px 40px;
+      font-size: 1.6rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.25s ease;
+      box-shadow: 0 0 12px rgba(255, 100, 150, 0.6);
+    }
+
+    .yes-button {
+      background: #00d18a;
+      color: white;
+    }
+    .yes-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 18px #00ffc3;
+    }
+
+    .no-button {
+      background: #ff5f5f;
+      color: white;
+    }
+    .no-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 18px #ff9292;
+    }
+
+    .cute-img { width: 240px; margin-top: 25px; }
+
+    .pdf-button {
+      margin-top: 40px;
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      background: #8c5bff;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 0 12px rgba(150, 100, 255, 0.6);
+    }
+    .pdf-button:hover { transform: scale(1.08); box-shadow: 0 0 20px #b38cff; }
+
+    /* corazones */
+    .corazon {
+      position: fixed;
+      top: -50px;
+      width: 40px;
+      pointer-events: none;
+      animation: caer 4s linear infinite;
+    }
+
+    @keyframes caer {
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>¿Salimos? → a donde tú quieras…</h1>
+
+  <div class="buttons">
+    <button class="yes-button" style="transform: scale(1.45);">Sí</button>
+    <button class="no-button" style="transform: scale(0.75);">No</button>
+  </div>
+
+  <img src="recursos/bear-cute.gif" class="cute-img" />
+
+  <button class="pdf-button" onclick="abrirPDF()">Para ti…</button>
+
+  <script>
+    const messages = [
+      "Por favooor", "Piénsalo otra vez", "¿Segur@?", "Última oportunidad 😔",
+      "No me hagas esto 🥺", "Solo un sí pequeñito", "¿Ni tantito? 😢", "Te invito comida 🍜",
+      "Piensa en los ositos 🧸", "¿Y si te doy una flor? 🌹"
+    ];
+
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noBtn = document.querySelector('.no-button');
+      const yesBtn = document.querySelector('.yes-button');
+
+      noBtn.textContent = messages[messageIndex] + "";
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = `${currentSize * 1.25}px`;
+    }
+
+    function handleYesClick() {
+      window.location.href = "pagina_si.html";
+    }
+
+    function abrirPDF() {
+      window.open("poema/Poema_nani.pdf", "_blank");
+    }
+
+    document.querySelector('.no-button').addEventListener('click', () => {
+      handleNoClick();
+      const musica = document.getElementById('musica');
+      musica.play().catch(e => console.log('Autoplay bloqueado'));
+    });
+
+    document.querySelector('.yes-button').addEventListener('click', handleYesClick);
+  </script>
+
+  <audio id="musica" src="musica/sergi_inalcanzable.mp3" autoplay loop></audio>
+
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement('img');
+      corazon.src = 'recursos/corazon.png';
+      corazon.classList.add('corazon');
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 6000);
+    }
+    setInterval(crearCorazon, 400);
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sí ❤️</title>
+  <link rel="icon" type="image/png" href="recursos/coraweb.png">
+
+  <style>
+    body {
+      background: url('recursos/festejo.gif') center/cover no-repeat fixed; /* Tú lo reemplazas */
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff6ebd;
+      font-size: 2.8rem;
+      margin-bottom: 25px;
+      animation: brillo 1.5s infinite alternate;
+    }
+
+    @keyframes brillo {
+      from { text-shadow: 0 0 6px #ff9bd4; }
+      to { text-shadow: 0 0 22px #ff4da6, 0 0 30px #ff99cc; }
+    }
+
+    .gif-cute {
+      width: 260px;
+      margin: 20px 0;
+    }
+
+    .sub-text {
+      margin-top: 25px;
+      font-size: 1.5rem;
+      color: #ffd6ef;
+      text-shadow: 0 0 10px #ff80c8;
+      font-weight: bold;
+    }
+
+    /* confeti */
+    .confeti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: red;
+      animation: caerConfeti 3s linear infinite;
+      top: -20px;
+      border-radius: 3px;
+      opacity: 0.9;
+    }
+
+    @keyframes caerConfeti {
+      to { transform: translateY(120vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Sabía que dirías que sí… ❤️</h1>
+
+  <!-- Aquí pondrás tu GIF manualmente -->
+  <img src="recursos/bubu-dudu-sseeyall.gif" class="gif-cute" />
+
+  <div class="sub-text">Mándame el emoji de "🐼" al WhatsApp ;) </div>
+
+  <!-- Música adicional -->
+  <audio id="musica_si" src="musica/Feel_It.mp3" autoplay loop></audio>
+
+  <script>
+    // confeti dinámico
+    function crearConfeti() {
+      const c = document.createElement('div');
+      c.classList.add('confeti');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+      c.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+
+    setInterval(crearConfeti, 180);
+  </script>
+
+</body>
+</html>
